@@ -1,0 +1,258 @@
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans Tamil";src:url(fonts/noto-sans-tamil-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0B80-0BFF}
+
+/* Three colours only: navy, sky blue and orange.
+   Orange marks what matters: the live route, main buttons and working demos. */
+:root{
+  --night:#0A2740;
+  --deep:#061A2D;
+  --ink:#0F2A40;
+  --muted:#42596B;
+  --sky:#6EC6F5;
+  --orange:#FF7A1F;
+  --gold:#A9DCF8;
+  --teal:#0A2740;
+  --land:#E9F2F7;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:58px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Overpass,"Noto Sans Tamil",system-ui,sans-serif;color:#fff;background:var(--night)}
+a{color:inherit}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{line-height:1.1;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+.skip{position:absolute;left:-999px;z-index:20;background:#fff;color:var(--ink);padding:10px 16px}
+.skip:focus{left:12px;top:12px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 32px;height:58px;background:var(--deep);border-bottom:3px solid var(--orange)}
+.top a{text-decoration:none}
+.top-name{font-weight:800}
+.top nav{display:flex;gap:26px}
+.top nav a{padding:6px 0;font-weight:600}
+.top nav a:hover{color:var(--gold)}
+
+.btn{display:inline-block;background:linear-gradient(#FF9440,#FF7212);color:#1D1206;font-weight:800;padding:15px 26px 12px;border-radius:12px;text-decoration:none;box-shadow:0 4px 0 #A8430A;transition:transform .12s,box-shadow .12s}
+.btn:hover{background:linear-gradient(#FFA65F,#FF7F28)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 #A8430A}
+.btn.quiet{background:rgba(110,198,245,.14);color:#fff;box-shadow:inset 0 0 0 2px var(--sky)}
+.btn.quiet:hover{background:rgba(110,198,245,.28)}
+
+/* ---------- trip ---------- */
+.trip{position:relative;background:var(--deep)}
+.map{position:sticky;top:58px;height:calc(100vh - 58px);height:calc(100svh - 58px);overflow:hidden}
+#map{position:absolute;inset:0}
+#map svg{display:block;width:100%;height:100%}
+.stops{position:relative;z-index:2;margin-top:calc(-100vh + 58px);margin-top:calc(-100svh + 58px);width:min(43%,590px);margin-left:max(32px,calc((100vw - 1400px)/2));pointer-events:none}
+.stops a{pointer-events:auto}
+.stop{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:24px 0}
+.stop.hero{min-height:calc(100svh - 58px)}
+.hero h1{font-weight:900;font-size:clamp(3rem,6vw,5.8rem);line-height:.92;letter-spacing:-.035em;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero .role{font-size:clamp(1.25rem,1.9vw,1.65rem);font-weight:750;color:var(--gold)}
+.hero .lead{max-width:25em}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.card{display:flex;gap:26px;align-items:flex-start;background:linear-gradient(150deg,rgba(24,74,110,.94),rgba(9,34,58,.95));border:1px solid rgba(110,198,245,.4);border-radius:26px;padding:28px 28px 26px;box-shadow:0 24px 50px rgba(0,8,20,.5)}
+.stop-text{min-width:0}
+.stop h2{font-size:clamp(1.6rem,2.5vw,2.25rem);font-weight:850;letter-spacing:-.02em}
+.stop .when{font-weight:700;margin:8px 0 10px;color:var(--gold);line-height:1.35}
+.stop-text p+p{margin-top:.6em}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chips li{background:rgba(110,198,245,.17);border:1px solid rgba(110,198,245,.45);border-radius:20px;padding:4px 12px 2px;font-size:14px;font-weight:650}
+
+/* Odometer: my numbers, the way a dashboard shows them */
+.odo{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:15px;font-weight:650}
+.odo li{display:grid;gap:5px}
+.odo b{display:flex;gap:2px}
+.odo i{font-style:normal;font-weight:850;font-size:27px;line-height:1;padding:9px 8px 4px;color:#fff;background:linear-gradient(#050D16 0 46%,#1C2C3B 50%,#050D16 54%);border:1px solid #3B5367;border-radius:5px}
+.odo i:last-child:not(:first-child){color:#1D1206;background:var(--orange);border-color:var(--orange)}
+
+/* Milestone stone, like the ones beside Indian roads */
+.stone{width:126px;flex:none;border-radius:63px 63px 6px 6px;background:linear-gradient(100deg,rgba(255,255,255,.28),transparent 35%,rgba(0,0,0,.2)),linear-gradient(var(--orange) 0 58px,#F7F3EA 58px);color:var(--ink);text-align:center;padding:68px 5px 12px;line-height:1.15;display:flex;flex-direction:column;gap:3px;box-shadow:0 7px 0 #04111E}
+.stone b{font:700 12.5px/1.3 "Noto Sans Tamil",sans-serif}
+.stone span{font-weight:750;font-size:16px}
+.stone strong{font-weight:900;font-size:33px;line-height:1;margin-top:4px}
+.stone.big{width:220px;border-radius:110px 110px 6px 6px;background:linear-gradient(100deg,rgba(255,255,255,.28),transparent 35%,rgba(0,0,0,.2)),linear-gradient(#E4570A 0 100px,#F7F3EA 100px);padding:114px 8px 26px}
+.stone.big b{font-size:20px}.stone.big span{font-size:24px}.stone.big strong{font-size:58px}
+
+/* Dashboard strip on the map */
+.hud{position:absolute;right:32px;bottom:28px;display:flex;align-items:center;gap:26px;background:rgba(6,26,45,.9);border:1px solid rgba(110,198,245,.4);border-radius:18px;padding:14px 22px 12px}
+.hud p{display:grid;min-width:170px;line-height:1.2}
+.hud strong{font-size:30px;font-weight:900;color:var(--gold);line-height:1}
+.hud span{font-weight:650;font-size:15px}
+.hud-dots{display:flex;gap:4px}
+.hud-dots button{width:32px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center}
+.hud-dots button::before{content:"";width:14px;height:14px;border-radius:50%;border:2.5px solid var(--sky)}
+.hud-dots button.past::before{background:var(--sky)}
+.hud-dots button.on::before{background:var(--orange);border-color:#fff;transform:scale(1.25)}
+
+/* map parts */
+.m-road{fill:none;stroke:#8FB4CC;stroke-opacity:.4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.m-done{fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.m-live{stroke:var(--orange);stroke-width:6;filter:drop-shadow(0 0 7px #FF7A1F)}
+.m-river{fill:none;stroke:#2C86B4;stroke-width:3;stroke-linecap:round}
+.m-city{fill:var(--night);stroke:#fff;stroke-width:3.5}
+.m-label{font:800 21px Overpass,sans-serif;fill:#fff}
+.m-ta{font:700 13px "Noto Sans Tamil",sans-serif;fill:var(--gold)}
+.m-label,.m-ta,.m-town{paint-order:stroke;stroke:#103A5A;stroke-width:4px;stroke-linejoin:round}
+.m-town{font:600 13px Overpass,sans-serif;fill:#BFDCEB}
+.m-water{font:italic 600 17px Overpass,sans-serif;fill:#8CCDEE}
+.m-pulse{fill:var(--orange);opacity:.25;animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.m-blades{animation:spin 7s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:scale(.4);opacity:.6}to{transform:scale(1.5);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- work ---------- */
+.work{padding:96px 0 230px;position:relative;z-index:3;overflow:hidden;background:linear-gradient(#0A2740 0,#124468 45%,#2F86BB 80%,#8CCBEE 100%)}
+.work h2,.skills h2,.contact h2,.more h2{font-size:clamp(2.1rem,4.4vw,3.8rem);font-weight:900;letter-spacing:-.03em}
+.sub{font-size:20px;margin-top:10px;max-width:36em}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:210px}
+.bench{display:grid;grid-template-columns:minmax(230px,1fr) 322px minmax(270px,1.25fr);gap:44px;margin-top:44px;align-items:center}
+.panel{background:rgba(9,31,54,.93);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:26px;box-shadow:0 24px 50px rgba(0,16,34,.35)}
+.panel>h3{font-size:20px;font-weight:800;color:var(--gold);margin-bottom:12px}
+.apps{display:grid;gap:4px}
+.apps button{background:none;border:0;border-radius:15px;text-align:left;padding:8px;font-size:18px;font-weight:700;display:flex;gap:14px;align-items:center;line-height:1.2}
+.apps button:hover{background:rgba(255,255,255,.1)}
+.apps button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ico{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.ico.demo{color:#1D1206;background:linear-gradient(160deg,#FF9A4C,#FF7A1F 62%)}
+.ico svg{width:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phone{position:relative;width:322px;height:660px;border-radius:50px;padding:11px;margin:0 auto;background:linear-gradient(120deg,#5D7487,#101C27 18% 82%,#5D7487);box-shadow:0 34px 60px rgba(0,16,34,.5),inset 0 0 0 3px #0A131B}
+.screen{position:relative;height:100%;border-radius:40px;overflow:hidden;background:var(--land);color:var(--ink);font-size:14px;line-height:1.35;display:flex;flex-direction:column}
+.home{position:absolute;left:50%;bottom:12px;width:140px;height:26px;margin-left:-70px;border:0;background:none;display:grid;place-items:center;z-index:4}
+.home::before{content:"";width:104px;height:5px;border-radius:3px;background:#0F2A40;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.note{font-size:14.5px;font-weight:650;color:#fff;text-align:center;margin:18px auto 0;max-width:300px;line-height:1.4;background:rgba(9,31,54,.8);border-radius:12px;padding:9px 12px 6px}
+.detail h3{font-size:31px;font-weight:900;letter-spacing:-.02em;color:#fff;margin:0}
+.detail .kind{font-weight:700;margin:6px 0 14px;color:var(--gold)}
+.detail ul{margin:16px 0}
+.detail li{position:relative;padding:5px 0 3px 25px;font-size:17px;line-height:1.4}
+.detail li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.detail .tryit{font-weight:700;color:var(--sky)}
+.detail .store{display:inline-block;margin-top:14px;font-weight:750;color:var(--gold);text-underline-offset:4px}
+
+/* phone home screen */
+.launch{height:100%;padding:34px 12px 40px;color:#fff;background:linear-gradient(165deg,#17608F,#0D3557 55%,#0A2740);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:2px}
+.launch button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:650;line-height:1.14;text-align:center;min-width:0}
+.launch .ico{width:48px;height:48px;transition:transform .15s}
+.launch button:hover .ico{transform:scale(1.1)}
+.splash{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px 50px;color:#fff;background:linear-gradient(165deg,var(--c),#0A2740 85%)}
+.splash .ico{width:108px;height:108px;border-radius:30px;margin-bottom:22px}
+.splash h4{font-size:25px;font-weight:850;line-height:1.12}
+.splash p{font-size:16px;margin-top:8px}
+
+/* demo screens */
+.bar{color:#fff;padding:32px 20px 13px;font-weight:800;font-size:18px;flex:none}
+.fill{flex:1;min-height:0;position:relative}
+.sheet{background:#fff;padding:15px 20px 40px;flex:none}
+.sheet h4{font-size:17px;line-height:1.25;margin-bottom:3px}
+.sheet p{color:var(--muted)}
+.act{width:100%;border:0;border-radius:12px;padding:13px 10px 11px;font-weight:800;color:#fff;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;background:#fff;border-bottom:1px solid #DCE7EE}
+.row small{display:block;color:var(--muted);font-size:12.5px}
+.step{display:flex;align-items:center;gap:9px;font-weight:800}
+.step button{width:32px;height:32px;border-radius:50%;border:2px solid currentColor;background:none;font-weight:800;line-height:1;padding:2px 0 0}
+.tag{font-size:12px;font-weight:750;padding:5px 9px 3px;border-radius:5px;white-space:nowrap}
+canvas.board{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.face{position:absolute;right:12px;top:12px;width:84px;height:104px;border-radius:12px;overflow:hidden;border:2px solid #fff;pointer-events:none}
+.hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#5B6770;pointer-events:none}
+.callbar{display:flex;justify-content:center;gap:14px;padding:14px 0 42px;background:#0F2A40;color:#fff;align-items:center;flex:none}
+.callbar button{border:0;border-radius:22px;padding:11px 18px 9px;font-weight:750;background:#fff;color:#0F2A40}
+.callbar .end{background:var(--orange);color:#1D1206}
+
+/* ---------- road signs on a gantry ---------- */
+.more{background:linear-gradient(#0A2740,#0F3B5C);padding:70px 0 0;position:relative;z-index:3}
+.gantry{position:relative;display:grid;grid-template-columns:1.28fr .9fr 1.28fr;gap:26px;margin-top:40px;padding:44px 40px 120px;align-items:start}
+.gantry::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;border-radius:4px;background:repeating-linear-gradient(60deg,transparent 0 13px,#7F97A6 13px 17px),linear-gradient(#A9BDCA 0 4px,#24505F 4px 18px,#A9BDCA 18px)}
+.gantry::after{content:"";position:absolute;inset:0 6px 0;border:solid #8FA5B3;border-width:0 14px;pointer-events:none}
+.sign{position:relative;color:#fff;border-radius:16px;padding:28px 26px 24px;box-shadow:inset 0 0 0 5px var(--s),inset 0 0 0 8px #fff,0 18px 30px rgba(0,14,20,.45);background:linear-gradient(165deg,rgba(255,255,255,.17),transparent 45%),var(--s)}
+.sign::before,.sign::after{content:"";position:absolute;top:-24px;width:8px;height:24px;background:#A9BDCA}
+.sign::before{left:22%}.sign::after{right:22%}
+.sign{--s:#0B5688}
+.sign h3{font-size:23px;font-weight:850;margin-bottom:12px}
+.sign h4{font-size:17px;font-weight:800;color:var(--gold)}
+.sign ul+h4{margin-top:12px}
+.sign li{position:relative;padding:4px 0 2px 20px;font-size:16.5px;line-height:1.3;break-inside:avoid}
+.sign li::before{content:"";position:absolute;left:1px;top:9px;border:solid transparent;border-width:5px 0 5px 8px;border-left-color:var(--orange)}
+.blue.two ul{columns:2;column-gap:20px}
+.brown.two{display:grid;grid-template-columns:1fr 1.2fr;gap:0 18px}
+.brown.two h3{grid-column:1/-1}
+.tarmac{height:84px;background:linear-gradient(90deg,#fff 58%,transparent 0) 0 50%/96px 7px repeat-x,linear-gradient(#fff 0 4px,#061A2D 4px 80px,#fff 80px)}
+
+/* ---------- skills ---------- */
+.skills{color:var(--ink);background:#E6F3FB;padding:100px 0;position:relative;z-index:3}
+.skills-grid{display:grid;gap:44px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 40px}
+.ways h2{grid-column:1/-1}
+.ways b{display:block;font-size:21px}
+.ways b{font-weight:850}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{grid-column:span 2;background:#fff;border:1px solid #BEDDEE;border-radius:20px;padding:20px 20px 18px}
+.tile.wide{grid-column:span 4}
+.tile h3{font-size:19px;font-weight:850;margin-bottom:11px}
+.tile ul{display:flex;flex-wrap:wrap;gap:6px}
+.tile li{background:#D5EBF8;border-radius:16px;padding:4px 11px 2px;font-size:15px;font-weight:650}
+
+/* ---------- contact ---------- */
+.contact{color:#fff;background:linear-gradient(#E6F3FB,#9AD2F1 60%);padding:90px 0 0;position:relative;z-index:3;overflow:hidden}
+.road{position:absolute;inset:auto 0 0;width:100%;height:84%}
+.contact-grid{display:grid;grid-template-columns:220px minmax(0,640px);gap:56px;align-items:end;min-height:560px}
+.contact .panel{color:#fff;margin-bottom:64px;padding:36px}
+.contact .stone{margin-bottom:-4px}
+.mail{font-size:clamp(1.1rem,2.2vw,1.75rem);font-weight:750;margin:20px 0 14px}
+.mail a,.links a{text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:7px}
+.links{display:flex;flex-wrap:wrap;gap:12px 30px;margin-bottom:30px;font-weight:650}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1240px){
+  .bench{grid-template-columns:1fr 322px}
+  .detail{grid-column:1/-1}
+  .gantry{grid-template-columns:1fr 1fr;padding-left:36px;padding-right:36px;row-gap:44px}
+  .brown{grid-column:1/-1}
+  .chips{display:none}
+}
+@media (max-width:1060px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .top{padding:10px 20px}
+  .top-name,.hud{display:none}
+  .top nav{width:100%;justify-content:space-between;gap:10px}
+  .map{height:40vh;height:40svh;border-bottom:3px solid var(--orange);z-index:2}
+  .trip{background:linear-gradient(#0A2740,#123F63)}
+  .stops{width:auto;margin:0;padding:0 16px;z-index:0}
+  .stop,.stop.hero{min-height:0;padding:40px 0 60px;justify-content:flex-start}
+  .stop:not(.hero){min-height:62vh}
+  .stop.hero{padding-top:28px}
+  .hero h1{font-size:clamp(2.7rem,13.5vw,5rem)}
+  .chips{display:flex}
+  .card{gap:16px;padding:18px 16px;border-radius:20px}
+  .stone:not(.big){width:94px;border-radius:47px 47px 5px 5px;background:linear-gradient(100deg,rgba(255,255,255,.28),transparent 35%,rgba(0,0,0,.2)),linear-gradient(var(--orange) 0 42px,#F7F3EA 42px);padding:50px 2px 8px}
+  .stone:not(.big) b{font-size:9.6px}.stone:not(.big) span{font-size:14px}.stone:not(.big) strong{font-size:26px}
+  .m-label{font-size:15px}.m-ta,.m-town{font-size:11px}.m-water{font-size:13px}
+  html{scroll-padding-top:calc(40vh + 58px)}
+  #work,#skills,#contact{scroll-margin-top:calc(-40vh)}
+}
+@media (max-width:760px){
+  .work{padding:64px 0 180px}
+  .bench{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:28px}
+  .phone-col{order:-1}
+  .detail{order:-1}
+  .apps{grid-template-columns:1fr 1fr}
+  .apps button{font-size:15px;gap:9px;padding:6px}
+  .ico{width:38px;height:38px;border-radius:11px}
+  .gantry{grid-template-columns:minmax(0,1fr);padding:44px 24px 70px}
+  .sign{padding:26px 22px 22px}
+  .skills{padding:68px 0}
+  .ways{grid-template-columns:1fr}
+  .odo{gap:10px 14px;font-size:13.5px}
+  .odo i{font-size:21px;padding:7px 6px 3px}
+  .tiles{gap:10px}
+  .tile,.tile.wide{grid-column:span 6}
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .contact .panel{order:-1;margin:0;padding:26px 20px}
+  .road{height:62%}
+}
+@media (max-width:365px){.phone{zoom:.86}.blue.two ul{columns:1}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .m-pulse,.m-blades{animation:none}
+}
